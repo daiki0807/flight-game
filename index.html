@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#142a36">
   <title>スカイ・アイランド | 60秒フライト</title>
-  <script type="module" crossorigin src="./assets/index-e9gNWUho.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B1mRerla.css">
+  <script type="module" crossorigin src="./assets/index-DhIdPmdK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CRFERpzQ.css">
 </head>
 <body>
 <main id="flight" aria-label="スカイ・アイランド 飛行ゲーム">
@@ -42,6 +42,7 @@
     <div id="stick" role="img" aria-label="操縦スティック：上下左右にドラッグ"><div id="thumb"></div></div>
     <button id="boost" type="button" aria-label="押している間、加速"><span aria-hidden="true">⚡</span>加速</button>
   </div>
+  <button id="pauseFlight" class="secondary" type="button" aria-keyshortcuts="Escape" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12m8-12v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>一時停止</button>
   <div class="keytips"><kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> / WASD <span>操縦</span> <kbd>Space</kbd> <span>加速</span></div>
   <section id="intro" class="layer">
     <div id="preview" aria-hidden="true"></div>
@@ -86,6 +87,16 @@
       <p class="platform desktop-note">矢印キー / WASD で操縦・スペースで加速</p>
       <p class="platform touch-note">左のスティックで操縦・右のボタンで加速</p>
       <p id="error" role="alert" hidden></p>
+    </div>
+  </section>
+  <section id="pauseMenu" class="layer" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" aria-describedby="pauseNote" hidden>
+    <div class="card pause-card">
+      <h2 id="pauseTitle">一時停止中</h2>
+      <p id="pauseNote">メニューに戻ると、今回の飛行は終了します。</p>
+      <div class="result-actions">
+        <button id="resumeFlight" class="primary" type="button">飛行を再開</button>
+        <button id="leaveFlight" class="secondary" type="button">メニューへ戻る</button>
+      </div>
     </div>
   </section>
   <section id="result" class="layer" hidden>
